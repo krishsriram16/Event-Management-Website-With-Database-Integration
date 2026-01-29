@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webinar Events - Event Horizon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+            .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh; /* Full screen */
+        overflow: hidden;
+         }
+
+    .overlay-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Make image fill and crop if needed */
+        z-index: 1;
+       }
+
+    .hero-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        color:  #fff;
+        text-align: center;
+      }
+
+    .hero-text h1 {
+        font-size: 4rem;
+        margin: 0;
+      }
+
+    .hero-text p {
+        font-size: 1.5rem;
+        margin-top: 10px;
+      }
+  
+
+        .content-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: #ffcc00;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 204, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(255, 204, 0, 0.2);
+        }
+
+        .service-card h3 {
+            color: #ffcc00;
+            margin-bottom: 1rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(255, 204, 0, 0.1);
+            border: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .booking-form input,
+        .booking-form textarea,
+        .booking-form select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .booking-form input::placeholder,
+        .booking-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .booking-form button {
+            background: #ffcc00;
+            color: #000;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .booking-form button:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            color: #ffcc00;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .content-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <img src="pictures/con2.jpg" alt="Overlay" class="overlay-image">
+        <div class="hero-text">
+            <h1>Webinar Events</h1>
+            <p>Creating Unforgettable Moments</p>
+        </div>
+    </section>
+    
+
+    <section class="content-section">
+        <h2 class="section-title">Our Webinar Event Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Content Sharing</h3>
+                <p>Presentation slide,Handouts or downloadable resources,Live screen sharing or demo setup.</p>
+            </div>
+            <div class="service-card">
+                <h3> Audience Engagement</h3>
+                <p>Live chat/Q&A,Polls and surveys,Breakout rooms or group discussions,Moderators for Q&A or chat management.</p>
+            </div>
+            <div class="service-card">
+                <h3>Speaker Management</h3>
+                <p>Speaker onboarding and coordination,Slide and media content preparation,Technical rehearsals.</p>
+            </div>
+            <div class="service-card">
+                <h3>Marketing & Promotion</h3>
+                <p>Social media promotion,Paid ad campaigns,Custom branding for event materials.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Webinar Gallery</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="pictures/webi3.jpeg" alt="Webinar Setup">
+            </div>
+            <div class="gallery-item">
+                <img src="pictures/web.jpg" alt="Webinar Decoration">
+            </div>
+            <div class="gallery-item">
+                <img src="pictures/webi2.webp" alt="Webinar Entertainment">
+            </div>
+            <div class="gallery-item">
+                <img src="pictures/con1.jpeg" alt="Webinar Food">
+            </div>
+        </div>
+
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <p>“Loved the mix of learning and networking. The breakout sessions were super interactive and useful. Everything was organized beautifully!”</p>
+                <div class="testimonial-author">- Founder</div>
+            </div>
+            <div class="testimonial-card">
+                <p> “The conference was flawlessly organized from start to finish. The sessions were insightful, the speakers were top-notch, and the logistics were seamless. It provided tremendous value to our team and partners.”</p>
+                <div class="testimonial-author">- Director of Strategy</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Book Your Webinar Event</h2>
+        <form class="booking-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="date" required>
+            <input type="number" name="guest_count" placeholder="Expected Visitor Count" required>
+            <textarea placeholder="Tell us about your suggestion" rows="5" required></textarea>
+            <button type="submit">Submit Booking Request</button>
+        </form>
+    </section>
+
+    <script>
+        // Form submission handling
+        document.querySelector('.booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your booking request! We will contact you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

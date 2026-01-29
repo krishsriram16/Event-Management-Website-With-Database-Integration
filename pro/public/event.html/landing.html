@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Horizon - Event Management Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('../pictures/photo.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #ffcc00;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #000;
+        }
+
+        .event-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            aspect-ratio: 3/4;
+            box-shadow: 0 2px 10px rgba(255, 204, 0, 0.1);
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 4px 20px rgba(255, 204, 0, 0.2);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+            padding: 2rem;
+            color: #fff;
+        }
+
+        .event-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #ffcc00;
+        }
+
+        .event-overlay p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .event-overlay a {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: #ffcc00;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .event-overlay a:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .content-section {
+            background: #000;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .content-section h2 {
+            color: #ffcc00;
+            margin-bottom: 2rem;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(255, 204, 0, 0.1);
+            border: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .booking-form input,
+        .booking-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .booking-form input::placeholder,
+        .booking-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .booking-form button {
+            background: #ffcc00;
+            color: #000;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .booking-form button:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid #4CAF50;
+            color: #4CAF50;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <img src="pictures/Image1.jpeg" alt="Overlay" class="overlay-image">
+        <div class="hero-text">
+            <h1>Event Horizon</h1>
+            <p>Creating Unforgettable Moments</p>
+        </div>
+    </section>
+        
+    <style>
+        
+    .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh; /* Full screen */
+        overflow: hidden;
+    }
+    
+    .overlay-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Make image fill and crop if needed */
+        z-index: 1;
+    }
+    
+    .hero-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        color: white;
+        text-align: center;
+    }
+    
+    .hero-text h1 {
+        font-size: 4rem;
+        margin: 0;
+    }
+    
+    .hero-text p {
+        font-size: 1.5rem;
+        margin-top: 10px;
+    }
+    .h2{
+        color: #ffcc00;
+    }
+    
+    
+    </style>
+     
+    <h2 style="text-align: center; color: #ffcc00; padding-top: 50px;">Our Events</h2>
+    <section class="events-grid">
+        <div class="event-card">
+            <img src="pictures/photo.jpg" alt="Wedding Events">
+            <div class="event-overlay">
+                <h3>Wedding Events</h3>
+                <p>Make your special day truly magical with our comprehensive wedding planning services.</p>
+                <a href="wedding.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="pictures/birthday4.jpg" alt="Birthday Events">
+            <div class="event-overlay">
+                <h3>Birthday Events</h3>
+                <p>Create memorable birthday celebrations with our expert planning and execution.</p>
+                <a href="birth.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="pictures/concert.jpg" alt="Concert Events">
+            <div class="event-overlay">
+                <h3>Concert Events</h3>
+                <p>Professional concert planning and production for unforgettable performances.</p>
+                <a href="concert.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="pictures/exhibition 0.jpg" alt="Exhibition Events">
+            <div class="event-overlay">
+                <h3>Exhibition Events</h3>
+                <p>Showcase your products or art with our expert exhibition management.</p>
+                <a href="exhibition1.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="pictures/party.jpg" alt="Party Events">
+            <div class="event-overlay">
+                <h3>Party Events</h3>
+                <p>From corporate to private parties, we make every celebration special.</p>
+                <a href="party.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="pictures/conference.jpg" alt="Conference Events">
+            <div class="event-overlay">
+                <h3>Conference Events</h3>
+                <p>Ignite ideas, spark change — where innovation meets inspiration..</p>
+                <a href="conference.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="pictures/gaming.jpg" alt="Gaming Events">
+            <div class="event-overlay">
+                <h3>Gaming Events</h3>
+                <p>"Enter the Arena-Compete, Connect, Conquer!".</p>
+                <a href="gaming.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="pictures/webi3.jpeg" alt="Webinar Events">
+            <div class="event-overlay">
+                <h3>Webinar Events</h3>
+                <p>"One Click Away from Game-Changing Ideas.".</p>
+                <a href="webinar.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="pictures/sport.jpg" alt="Sports Events">
+            <div class="event-overlay">
+                <h3>Sports Events</h3>
+                <p>"Play with Passion. Win with Pride".</p>
+                <a href="sports.html">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2>Contact Us</h2>
+        <form id="contactForm" class="booking-form">
+            <input type="text" name="name" id="name" placeholder="Your Name" required>
+            <input type="email" name="email" id="email" placeholder="Your Email" required>
+            <input type="tel" name="phone" id="phone" placeholder="Your Phone Number" required>
+            <input type="text" name="eventType" id="eventType" placeholder="Event Type" required>
+            <input type="date" name="date" id="date" placeholder="Event Date" required>
+            <textarea name="message" id="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" id="submitBtn">Send Message</button>
+        </form>
+        <div id="successMessage" class="success-message">
+            Thank you for your message! We'll get back to you within 24 hours.
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const eventType = document.getElementById('eventType').value;
+            const date = document.getElementById('date').value;
+            const message = document.getElementById('message').value;
+            
+            // Validate form
+            if (!name || !email || !phone || !eventType) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Show loading state
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').textContent = 'Submitting...';
+            
+            // Submit data to server
+            fetch('/submit_booking', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    phone,
+                    eventType,
+                    date,
+                    message
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Reset loading state
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').textContent = 'Submit';
+                
+                if (data.success) {
+                    // Show success message
+                    document.getElementById('contactForm').reset();
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 5000);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+                
+                // Reset loading state
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').textContent = 'Submit';
+            });
+        });
+    </script>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>
